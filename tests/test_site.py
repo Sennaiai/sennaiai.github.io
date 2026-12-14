@@ -111,7 +111,7 @@ class PortfolioTests(unittest.TestCase):
 
     def test_requested_copy_and_github_sources(self):
         home=(DIST/'index.html').read_text()
-        for phrase in ('Quantum computing<br>and Life Sciences','Biological problems.','Let’s connect.','Frontier AI development and productivity tools.','CI-tested code','Master of Quantum Computing graduate'):
+        for phrase in ('Quantum computing<br>and Life Sciences','Biological problems.','Let’s connect.','AI-assisted development, verified with tests and independent benchmarks.','CI-tested code','Master of Quantum Computing graduate'):
             self.assertIn(phrase,home)
         for removed in ('Five themes, with','Bioinformatics is the current focus','Discuss the science.','Each study makes its evidence boundary explicit'):
             self.assertNotIn(removed,home)
@@ -122,12 +122,16 @@ class PortfolioTests(unittest.TestCase):
         self.assertNotRegex(biology['outcome'],r'\d|accuracy|F1|AUC')
         self.assertIn('324.3 MW RMSE',home)
         self.assertIn('≈351.0 MW',home)
-        for metric in ('1.7 × 10⁻⁹ Ha','7 bond lengths','1,965 labelled molecules prepared','15 with gate-built arithmetic; 21 with a compiled oracle','61.29% of passengers'):
+        for metric in ('1.7 × 10⁻⁹ Ha','7 bond lengths','Prepared 1,965 labeled BBB molecules','15 with gate-built arithmetic; 21 with a compiled oracle','61.29% of passengers'):
             self.assertIn(metric,home)
         for project in self.projects:
             for key in ('source','evidence'):
                 self.assertEqual(urlsplit(project[key]).hostname,'github.com')
         admet=(DIST/'projects/admet.html').read_text()
+        outcome = 'Prepared 1,965 labeled BBB molecules offline. Native Triple Alpha execution is author-confirmed; prediction results are confidential.'
+        for page in (home, admet):
+            self.assertIn(outcome, page)
+            self.assertNotIn('private execution confirmed', page)
         self.assertIn('I developed the ADMET application and, in collaboration with colleagues, the reusable Triple Alpha/Beryllium simulation library.',admet)
         self.assertIn('ADMET application developed by Senay Kahsay; reusable simulation library co-developed with colleagues.',admet)
         svg=(DIST/'assets/research-sketch.svg').read_text()
@@ -142,8 +146,8 @@ class PortfolioTests(unittest.TestCase):
         self.assertLess(home.index('id="about"'),home.index('id="work"'))
         self.assertLess(home.index('id="work"'),home.index('id="contact"'))
         figure=re.search(r'<figure class="hero-figure">(.*?)</figure>',home,re.S).group(1)
-        self.assertLess(figure.index('Algorithm development:'),figure.index('Frontier AI development'))
-        self.assertEqual(home.count('Frontier AI development and productivity tools.'),1)
+        self.assertLess(figure.index('Algorithm development:'),figure.index('AI-assisted development'))
+        self.assertEqual(home.count('AI-assisted development, verified with tests and independent benchmarks.'),1)
         self.assertIn('At Horizon Quantum, I worked on a quantum pipeline for modeling drug properties and tested its circuits against exact numerical calculations.',home)
         for slug in ('admet','grid-load'):
             text=(DIST/'projects'/f'{slug}.html').read_text()
@@ -157,6 +161,23 @@ class PortfolioTests(unittest.TestCase):
         self.assertNotRegex((DIST/'projects/qubo.html').read_text(),r'\bS3\b')
         for p in self.projects:
             self.assertRegex(p['teaser'],r'^(Constructed|Developed|Implemented|Measured|Benchmarked|Connected|Compared|Evaluated)\b')
+
+    def test_admet_scope_separates_internship_public_bbb_and_native_run(self):
+        page=(DIST/'projects/admet.html').read_text()
+        for phrase in ('ten Therapeutics Data Commons ADMET datasets', 'BBB_Martins only',
+                       'operator error', 'not prediction error', 'larger certified error bound',
+                       'author confirms confidential native', 'does not verify that native run'):
+            self.assertIn(phrase,page)
+        record=json.loads((ROOT/'content/evidence/admet-scope.json').read_text())
+        self.assertLess(record['maximum_recovered_operator_error'],2e-8)
+        self.assertGreater(record['maximum_recovered_error_bound'],2e-8)
+        self.assertEqual(record['public_triple_alpha_calls'],0)
+        self.assertFalse(record['public_quantum_model_fitted'])
+        self.assertFalse(record['classical_prediction_scores_featured'])
+        self.assertFalse(any(key in record for key in ('classical_test_results','quantum_prediction_metrics')))
+        for file in (DIST/'index.html',DIST/'projects/admet.html'):
+            self.assertNotIn('private execution confirmed',file.read_text())
+            self.assertNotIn('Frontier AI development and productivity tools',file.read_text())
 
     def test_public_source_is_small_and_has_no_hosting_metadata(self):
         self.assertFalse((ROOT/'.openai').exists())
