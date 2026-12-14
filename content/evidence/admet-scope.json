@@ -1,0 +1,13 @@
+{
+  "source_commit": "32f7e7753b81bc6864d060ea79de6efa27f981b8",
+  "source_path": "projects/Quantum Molecular Learning for ADMET/results/benchmark_summary.json",
+  "endpoint": "BBB_Martins",
+  "labelled_identities": 1965,
+  "prepared_structures": 1975,
+  "maximum_recovered_operator_error": 1.9861010948462444e-08,
+  "maximum_recovered_error_bound": 9.484198244290279e-08,
+  "public_triple_alpha_calls": 0,
+  "public_quantum_model_fitted": false,
+  "classical_prediction_scores_featured": false,
+  "scope": "Public offline BBB benchmark only; native run is author-confirmed and not verified by public CI."
+}

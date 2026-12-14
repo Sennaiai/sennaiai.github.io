@@ -48,5 +48,13 @@
     "source_sha256": "d2c92d24cfcabd07dd64550caf496dbefc90856e818ee90c9d1a231c29968d0d",
     "sha256": "d7068697f78543ff835a54bdaf3d3cbc7f54321672faa475025734663742b907",
     "extraction": "Classical forecasting controls only; values independently reproduced by the extracted standalone forecasting CLI."
+  },
+  {
+    "file": "admet-scope.json",
+    "repository": "https://github.com/Sennaiai/Quantum-Computing",
+    "repository_path": "projects/Quantum Molecular Learning for ADMET/results/benchmark_summary.json",
+    "source_commit": "32f7e7753b81bc6864d060ea79de6efa27f981b8",
+    "sha256": "69d5a5c327c8af7c81fbda780d691edb815d330b288d48326654cd2b66e1d73b",
+    "extraction": "Allowlist: BBB counts, measured operator error, certified bound and offline-execution flags. No classical or native prediction scores."
   }
 ]

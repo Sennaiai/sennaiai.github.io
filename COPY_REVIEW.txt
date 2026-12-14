@@ -1,0 +1,15 @@
+Portfolio copy update | 14 December 2026
+
+Applied the user's portfolio-copy.patch, then tightened ADMET and genomics wording:
+- Replaced the Frontier AI productivity tagline with AI-assisted development, verified with tests and independent benchmarks.
+- Removed the old private execution confirmed banner.
+- Distinguished the ten-dataset Therapeutics Data Commons internship project, the single-endpoint public BBB_Martins offline benchmark, and the author-confirmed confidential native Triple Alpha run.
+- Featured the maximum recovered numerical operator error (<2 x 10^-8), explicitly separate from prediction error and the larger certified bound. Source: public Quantum-Computing main, commit 32f7e7753b81bc6864d060ea79de6efa27f981b8, results/benchmark_summary.json, supervised_learning. The allowlisted evidence snapshot contains BBB counts, operator error/bound and public-execution flags only.
+- Checked that the public source contains classical_test_results.full_counts and .theta fields. No separate approval for portfolio promotion of those scores was found in the supplied release records; no classical/native prediction scores were copied or featured. No confidential outputs, credentials or native artifacts were accessed or added.
+- Public source records zero Triple Alpha calls and no fitted quantum model. The copy explicitly says public CI does not verify the native run.
+- Aligned the bioinformatics study with the companion configurable synthetic downstream integration change; publication should follow that repository change.
+
+Checks: python3 build.py; python3 -m unittest discover -s tests -v; git diff --check.
+Result: 11 pages built, all 12 tests passed, all generated internal links/assets resolve. No CSS/layout changes. Existing source-evidence files remain unchanged; only the allowlisted ADMET snapshot was added. The full quantum scientific experiments were not rerun for this copy-only change. Real-browser/mobile visual QA was not performed.
+
+This review record supersedes the historical banner wording in RELEASE-REVIEW.txt. Publication is pending human review of the PR, per the task's AGENTS.md instruction. No merge/deployment is claimed by the local checks.
